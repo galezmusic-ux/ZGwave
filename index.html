@@ -44,6 +44,19 @@
 
   .hero { padding: 56px 0 36px; text-align: center; background: radial-gradient(ellipse at 50% 0%, #2a2a30 0%, var(--bg) 60%); }
   .hero img.logo { width: min(330px, 60vw); margin: 0 auto 10px; }
+  /* intro: el logo aparece grande en el centro y vuela a su sitio con el sonido de ZGwave */
+  #intro { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: grid; place-items: center; transition: background-color .9s ease, opacity .5s ease; }
+  #intro img { width: min(72vw, 560px); opacity: 0; transform: scale(.78); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); will-change: transform; filter: drop-shadow(0 20px 60px rgba(255,122,26,.25)); }
+  #intro.in img { opacity: 1; transform: scale(1); }
+  #intro.fly { background-color: rgba(21,21,23,0); pointer-events: none; }
+  #intro.fly img { transition: transform 1.15s cubic-bezier(.65,0,.25,1); }
+  #intro.out { opacity: 0; }
+  #intro .tap { position: absolute; bottom: 10vh; left: 0; right: 0; text-align: center; color: var(--dim); font-size: 15px; opacity: 0; transition: opacity .6s ease; }
+  #intro.tap-on .tap { opacity: 1; }
+  #intro .tap b { display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: #111; border-radius: 999px; padding: 10px 20px; font-weight: 700; }
+  #intro .tap svg { width: 18px; height: 18px; }
+  body.intro-wait .hero img.logo { visibility: hidden; }
+  @media (prefers-reduced-motion: reduce) { #intro { display: none; } body.intro-wait .hero img.logo { visibility: visible; } }
   .hero h1 { font-size: clamp(28px, 3.6vw, 42px); margin: 8px 0 8px; letter-spacing: -.5px; }
   .hero h1 span { color: var(--orange); }
   .hero p.lead { color: var(--dim); font-size: clamp(16px, 1.8vw, 19px); max-width: 700px; margin: 0 auto 26px; }
@@ -118,6 +131,11 @@
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+  <img src="img/zgwave_logo.png" alt="">
+  <div class="tap"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Toca para entrar con sonido</b></div>
+</div>
+<audio id="introSound" preload="auto"><source src="snd/intro.ogg" type="audio/ogg"><source src="snd/intro.mp3" type="audio/mpeg"></audio>
 
 <aside>
   <a class="brand" href="#inicio"><img src="img/zgwave_emblema.png" alt=""><b>ZG<span>wave</span></b></a>
@@ -342,6 +360,34 @@
     let auto = setInterval(() => set(order[(order.indexOf(btns.find(b => b.classList.contains('on')).dataset.th) + 1) % 3]), 3500);
     btns.forEach(b => b.addEventListener('click', () => { clearInterval(auto); set(b.dataset.th); }));
   }
+  // intro: logo grande en el centro → vuela a su sitio de la portada, con el sonido de ZGwave (el del instalador).
+  // El navegador solo deja sonar si el visitante ya tocó la página; si no, se le pide un toque (y sin toque entra sola a los 6 s).
+  (() => {
+    const intro = document.getElementById('intro'), snd = document.getElementById('introSound'), target = document.querySelector('.hero img.logo');
+    if (!intro || !target || matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash) { intro && intro.remove(); return; }
+    document.body.classList.add('intro-wait'); scrollTo(0, 0);
+    const big = intro.querySelector('img');
+    let done = false;
+    const fly = () => {
+      if (done) return; done = true;
+      scrollTo(0, 0);
+      const a = big.getBoundingClientRect(), b = target.getBoundingClientRect();
+      const s = b.width / a.width, dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+      intro.classList.remove('tap-on'); intro.classList.add('fly');
+      requestAnimationFrame(() => { big.style.transform = `translate(${dx}px, ${dy}px) scale(${s})`; });
+      setTimeout(() => { document.body.classList.remove('intro-wait'); intro.classList.add('out'); setTimeout(() => intro.remove(), 500); }, 1150);
+    };
+    const go = () => { snd.currentTime = 0; snd.play().catch(() => {}); fly(); };
+    requestAnimationFrame(() => intro.classList.add('in'));
+    setTimeout(() => {
+      snd.play().then(() => setTimeout(fly, 1100)).catch(() => {
+        intro.classList.add('tap-on');
+        const once = { once: true };
+        intro.addEventListener('pointerdown', go, once); addEventListener('keydown', go, once);
+        setTimeout(fly, 6000);
+      });
+    }, 900);
+  })();
 </script>
 
 </body>
