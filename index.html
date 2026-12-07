@@ -373,7 +373,7 @@
     const big = intro.querySelector('.logo');
     { const r = target.getBoundingClientRect(), d = 2 * (r.left + r.width / 2) - innerWidth; if (d > 0) intro.style.paddingLeft = d + 'px'; else intro.style.paddingRight = -d + 'px'; }
     const T_FLY = 2150, T_HIT = 0.98;                       // ms hasta que empieza el vuelo (termina con el sonido, 3,3 s) · s del golpe del sonido
-    let done = false, t0 = performance.now(), level = 0, analyser = null, buf = null;
+    let done = false, started = false, t0 = 0, level = 0, analyser = null, buf = null;
     // ondas: amplitud según el sonido (si el navegador deja analizarlo) o una envolvente parecida
     try {
       const AC = window.AudioContext || window.webkitAudioContext; const ac = new AC();
@@ -383,6 +383,7 @@
     } catch (e) { analyser = null; }
     const tick = () => {
       if (!document.body.classList.contains('intro-wait')) { disp.setAttribute('scale', '0'); return; }
+      if (!started) { disp.setAttribute('scale', '0'); requestAnimationFrame(tick); return; }   // sin sonido todavía: la página espera quieta, desenfocada
       const t = (!snd.paused && snd.currentTime > 0) ? snd.currentTime : (performance.now() - t0) / 1000;   // tiempo del sonido
       const hit = t >= T_HIT;                                                                            // ya sonó el golpe
       if (analyser && !snd.paused) { analyser.getByteTimeDomainData(buf); let s = 0; for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; s += v * v; } level = Math.sqrt(s / buf.length) * 3; }
@@ -404,14 +405,13 @@
       requestAnimationFrame(() => { big.style.transform = `translate(${dx}px, ${dy}px) scale(${s})`; });
       setTimeout(() => { document.body.classList.remove('intro-wait', 'intro-fly'); intro.classList.add('out'); setTimeout(() => intro.remove(), 500); }, 1100);
     };
-    const tryPlay = () => snd.play().catch(() => {});
+    const start = () => { if (started) return; started = true; t0 = performance.now(); setTimeout(fly, T_FLY); };   // el vuelo termina con el sonido
+    const tryPlay = () => snd.play().then(start).catch(() => {});
     requestAnimationFrame(() => { intro.classList.add('in'); tick(); });
-    tryPlay();
-    const late = () => { if (!done && snd.paused && performance.now() - t0 < T_FLY) { t0 = performance.now(); tryPlay(); } };
-    addEventListener('pointerdown', late, { once: true }); addEventListener('keydown', late, { once: true });
-    const arm = () => setTimeout(() => { if (!done) fly(); else return; }, Math.max(0, T_FLY - (performance.now() - t0)));
-    arm();
-    snd.addEventListener('play', () => { if (performance.now() - t0 > 300) arm(); }, { once: true });
+    tryPlay();                                                                     // suena solo si el navegador lo permite (visitas con clic anteriores)
+    const onGesture = () => { if (!started) tryPlay(); };                          // si no, el logo espera al primer clic o tecla
+    addEventListener('pointerdown', onGesture); addEventListener('keydown', onGesture);
+    snd.addEventListener('ended', () => { if (!done) fly(); });                     // por si el sonido ya había arrancado por otra vía
   })();
 </script>
 
