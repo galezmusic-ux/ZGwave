@@ -52,10 +52,13 @@
   .hero .logo { width: min(330px, 60vw); margin: 0 auto 10px; }
   /* intro: el logo aparece grande en el centro sobre la página desenfocada (con ondas de agua mientras suena) y vuela a su sitio */
   #intro { position: fixed; inset: 0; z-index: 100; background: rgba(21,21,23,.55); display: grid; place-items: center; transition: background-color 1s ease, opacity .5s ease; pointer-events: none; }
-  #intro .logo { width: min(72vw, 560px); opacity: 0; transform: scale(.8); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); will-change: transform; filter: drop-shadow(0 24px 70px rgba(255,122,26,.35)); }
+  #intro .logo { width: min(72vw, 560px); opacity: 0; transform: scale(.8); transition: opacity .35s ease, transform .35s cubic-bezier(.2,.8,.2,1); will-change: transform; filter: drop-shadow(0 24px 70px rgba(255,122,26,.35)); }
   #intro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .35s ease; }
   #intro.in video { opacity: 0; }
   #intro.in .logo { opacity: 1; transform: scale(1); }
+  #introBtn { position: absolute; left: 50%; top: 60%; transform: translate(-50%,-50%); pointer-events: auto; border: 0; border-radius: 999px; padding: 16px 36px; background: var(--orange); color: #111; font: inherit; font-size: 18px; font-weight: 800; letter-spacing: .3px; box-shadow: 0 12px 44px rgba(255,122,26,.45); transition: transform .2s ease, box-shadow .2s ease, opacity .3s ease; }
+  #introBtn:hover { transform: translate(-50%,-50%) scale(1.05); box-shadow: 0 16px 56px rgba(255,122,26,.6); }
+  #intro.go #introBtn { opacity: 0; pointer-events: none; }
   #intro.fly { background-color: rgba(21,21,23,0); }
   #intro.fly .logo { transition: transform 1.1s cubic-bezier(.65,0,.25,1), filter 1.1s ease; filter: drop-shadow(0 0 0 rgba(0,0,0,0)); }
   #intro.out { opacity: 0; }
@@ -138,7 +141,7 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="agua" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence id="aguaT" type="fractalNoise" baseFrequency="0.011 0.017" numOctaves="2" seed="3" result="n"/><feDisplacementMap id="aguaD" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
-<div id="intro" aria-hidden="true"><video id="introVid" muted playsinline preload="auto"></video><span class="logo"><img src="img/zgwave_logo.png" alt=""><img class="onda" src="img/zgwave_onda.webp" alt=""></span></div>
+<div id="intro" aria-hidden="true"><video id="introVid" muted playsinline preload="auto"></video><button id="introBtn" type="button">Descubrir ZGwave</button><span class="logo"><img src="img/zgwave_logo.png" alt=""><img class="onda" src="img/zgwave_onda.webp" alt=""></span></div>
 <audio id="introSound" preload="auto"><source src="snd/intro.ogg" type="audio/ogg"><source src="snd/intro.mp3" type="audio/mpeg"></audio>
 
 <aside>
@@ -409,15 +412,19 @@
     };
     const start = () => { if (started) return; started = true; t0 = performance.now(); setTimeout(fly, T_FLY); };   // el vuelo termina con el sonido
     const tryPlay = () => snd.play().then(start).catch(() => {});
-    // 1) la cámara se lanza hacia el monitor del estudio (vídeo mudo de 1 s: el navegador lo deja correr solo)
-    const vid = document.getElementById('introVid'); let vidDone = false;
-    const afterVideo = () => { if (vidDone) return; vidDone = true; requestAnimationFrame(() => { intro.classList.add('in'); tick(); setTimeout(() => vid.remove(), 400); }); tryPlay(); };
-    vid.src = (innerWidth / innerHeight < 0.8) ? 'vid/estudio_v.mp4' : 'vid/estudio_h.mp4'; vid.poster = vid.src.replace('.mp4', '.jpg');
+    // todo espera al botón: con el clic arrancan a la vez el acercamiento al monitor (vídeo mudo de 1 s) y el sonido,
+    // así el golpe del sonido cae justo cuando la pantalla llena el cuadro y ahí aparece el logo con las ondas
+    const vid = document.getElementById('introVid'), btn = document.getElementById('introBtn'); let vidDone = false;
+    const afterVideo = () => { if (vidDone) return; vidDone = true; intro.classList.add('in'); setTimeout(() => vid.remove(), 400); };
+    vid.src = (innerWidth / innerHeight < 0.8) ? 'vid/estudio_v.mp4' : 'vid/estudio_h.mp4'; vid.poster = vid.src.replace('.mp4', '.jpg'); vid.load();
     vid.addEventListener('ended', afterVideo); vid.addEventListener('error', afterVideo);
-    vid.play().catch(afterVideo); setTimeout(afterVideo, 2500);                   // si el vídeo no arranca o se atasca, se sigue sin él
-    // 2) el logo aparece y suena solo si el navegador lo permite (visitas con clic anteriores); si no, espera al primer clic o tecla
-    const onGesture = () => { if (vidDone && !started) tryPlay(); };
-    addEventListener('pointerdown', onGesture); addEventListener('keydown', onGesture);
+    const go = () => {
+      if (started) return; intro.classList.add('go'); btn.disabled = true;
+      vid.play().catch(afterVideo); setTimeout(afterVideo, T_HIT * 1000 + 150);     // el logo entra con el golpe aunque el vídeo se atasque
+      snd.play().then(start).catch(start);                                           // tras un clic el navegador deja sonar; si no, sigue en silencio
+      tick();
+    };
+    btn.addEventListener('click', go);
     snd.addEventListener('ended', () => { if (!done) fly(); });                     // por si el sonido ya había arrancado por otra vía
   })();
 </script>
