@@ -36,5 +36,14 @@ Entre unos minutos y un par de horas, https://zgwave.com abre la página con can
 
 ## Actualizar la página o el instalador después
 
-Sube el archivo nuevo al repositorio (reemplazando el anterior) y en un minuto está en línea.
+La carpeta ZGwaveWeb ya es un repositorio git conectado a https://github.com/galezmusic-ux/ZGwave (subido el 7-12-2026).
+Para publicar un cambio, desde esta carpeta:
+
+```
+git add -A
+git commit -m "qué cambió"
+git push
+```
+
+En un minuto está en línea. (La subida por la web de GitHub admite máximo 100 archivos por vez; `img/` tiene más.)
 El instalador nuevo va a `descargas/` con el mismo nombre que diga el botón de `index.html` (o cambia el nombre en los dos sitios).
