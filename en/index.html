@@ -181,6 +181,7 @@
     <a href="#interfaz"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></i>Interface</a>
     <a href="#intona"><i><svg viewBox="0 0 24 24"><defs><mask id="zgIntonaCut"><rect width="24" height="24" fill="#fff"/><path d="M4.98 12 L5.57 12.12 L6.15 12.44 L6.74 12.84 L7.32 13.19 L7.91 13.34 L8.49 13.19 L9.08 12.72 L9.66 12 L10.25 11.16 L10.83 10.37 L11.42 9.82 L12 9.62 L12.58 9.82 L13.17 10.37 L13.75 11.16 L14.34 12 L14.92 12.72 L15.51 13.19 L16.09 13.34 L16.68 13.19 L17.26 12.84 L17.85 12.44 L18.43 12.12 L19.02 12" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M1.68 12C5.4 7.54 7.46 3.82 9.52 4.86Q12 7.54 14.48 4.86C16.54 3.82 18.6 7.54 22.32 12C18.19 21.23 5.81 21.23 1.68 12Z" fill="currentColor" mask="url(#zgIntonaCut)"/></svg></i>INTONA</a>
     <a href="#align"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.3v4.4M6.5 2.3v8.4M9.5 3.5v6.0M14.5 2.9v7.2M17.5 1.9v9.2M20.5 4.1v4.8"/><path d="M3.5 15.6v3.7M6.5 13.9v7.1M9.5 14.9v5.1M14.5 14.4v6.1M17.5 13.6v7.8M20.5 15.5v4.1" opacity=".75"/><path d="M12 1.5v21" stroke-width="1.5" stroke-dasharray="2 1.8"/></svg></i>ALIGN</a>
+    <a href="#split"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12c1.2-4.2 2.6-4.2 3.8 0s2.6 4.2 3.8 0"/><path d="M9.1 12c4.2 0 6.4-1.6 12.9-7M9.1 12h12.9M9.1 12c4.2 0 6.4 1.6 12.9 7"/></svg></i>ZG SPLIT</a>
     <a href="#audio"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h2M6 8v8M10 4v16M14 7v10M18 10v4M22 12h0"/></svg></i>Audio &amp; waveforms</a>
     <a href="#midi"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M8 4v16M13 4v16M18 4v16"/><path d="M8 4v9M13 4v9" stroke-width="4"/></svg></i>MIDI &amp; piano roll</a>
     <a href="#mixer"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18M12 3v18M18 3v18"/><rect x="4" y="13" width="4" height="3" rx="1" fill="currentColor"/><rect x="10" y="6" width="4" height="3" rx="1" fill="currentColor"/><rect x="16" y="10" width="4" height="3" rx="1" fill="currentColor"/></svg></i>Mixer &amp; sends</a>
@@ -260,6 +261,19 @@
       <div class="card"><div class="ic">3</div><h3>Phase and a thick sound</h3><p>If the double sounds hollow or "phasey" against the guide, <b>AUTO-PHASE</b> fixes it. A <b>HUMAN OFFSET</b> of 3 to 8 ms makes the double sound thick and natural, with no comb filtering.</p></div>
     </div>
     <figure style="margin-top:16px"><img src="../img/align_arreglo.webp" loading="lazy" alt="ZGwave arrangement picking the DOUBLE clip for ALIGN"><figcaption><b>In the arrangement</b> · the guide stays marked and a card tells you which clip to pick; <kbd>Esc</kbd> cancels</figcaption></figure>
+  </div>
+</section>
+
+<section id="split">
+  <div class="wrap">
+    <h2><span>ZG SPLIT</span> · split a song into its instruments</h2>
+    <p class="sub">Take any audio (a full song, a beat, a demo) and ZG SPLIT separates it into vocals, drums, bass, guitar, piano and other, each on its own track, aligned to the millisecond with the original clip. It runs on your PC, offline, without uploading your music anywhere. <b>New · in testing</b>: coming in the next update.</p>
+    <figure class="anim"><img src="../img/anim/zg_split.webp" loading="lazy" alt="ZG SPLIT: the window analyzes the song, detects each instrument and creates a folder with Vocals, Drums, Bass, Guitar and Other tracks"><figcaption><b>ZG SPLIT</b> · press SEPARATE, each card shows whether that instrument is in the song, and when it finishes a «Separation» folder appears with one track per instrument; the original is muted, not deleted</figcaption></figure>
+    <div class="grid" style="margin-top:16px">
+      <div class="card"><div class="ic">1</div><h3>Press SPLIT and pick the clip</h3><p>The <b>SPLIT</b> button sits at the top, next to ALIGN and INTONA. Click the clip you want to separate and the window opens with the six instruments.</p></div>
+      <div class="card"><div class="ic">2</div><h3>Choose what you want</h3><p>Keep the instruments you need checked. With <b>Only create tracks that have sound</b>, anything missing from the song (say, a piano that isn't there) is skipped.</p></div>
+      <div class="card"><div class="ic">3</div><h3>Remix, sample, practice</h3><p>Pull the vocals for a remix, the drums to sample, or drop the bass to play over it. Everything lands in one folder and <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it in one step.</p></div>
+    </div>
   </div>
 </section>
 
