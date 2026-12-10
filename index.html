@@ -10,6 +10,19 @@
 <meta property="og:image" content="https://zgwave.com/img/zgwave_og.png">
 <meta property="og:url" content="https://zgwave.com/">
 <link rel="icon" type="image/png" href="img/zgwave_icono.png">
+<link rel="alternate" hreflang="es" href="https://zgwave.com/">
+<link rel="alternate" hreflang="en" href="https://zgwave.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://zgwave.com/en/">
+<script>
+  // idioma: si la persona ya eligió, se respeta; si no, quien no tiene el navegador en español va a la versión en inglés
+  (function () {
+    try {
+      var k = localStorage.getItem('zg-lang');
+      if (!k && !/^es/i.test(navigator.language || '')) k = 'en';
+      if (k === 'en' && !/[?&]lang=es/.test(location.search)) location.replace('en/' + location.hash);
+    } catch (e) {}
+  })();
+</script>
 <style>
   :root { --bg: #151517; --bg2: #1d1d21; --panel: #232328; --line: #2e2e34; --text: #f2f2f2; --dim: #a7a7ad; --orange: #FF7A1A; --orange2: #ff9a4d; --side: 232px; }
   * { box-sizing: border-box; }
@@ -125,17 +138,37 @@
   footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; }
 
   @media (max-width: 980px) { .two, .pair { grid-template-columns: 1fr; } }
+  /* ---- botón «Regístrate gratis» arriba a la derecha (lleva al registro de login.zgwave.com) ---- */
+  .topr { position: fixed; top: 14px; right: 20px; z-index: 30; display: flex; align-items: center; gap: 10px; transition: opacity .4s; padding: 5px; border-radius: 999px; background: rgba(21,21,23,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .lang { display: flex; background: rgba(35,35,40,.92); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .lang a { color: var(--dim); font-weight: 800; font-size: 12.5px; letter-spacing: .5px; padding: 6px 10px; border-radius: 999px; }
+  .lang a.on { background: rgba(255,122,26,.16); color: var(--orange); }
+  .lang a:hover { color: var(--text); }
+  .reg-top { background: var(--orange); color: #111; font-weight: 800; font-size: 15px; letter-spacing: .2px; padding: 10px 20px; border-radius: 999px; box-shadow: 0 6px 22px rgba(255,122,26,.35); transition: transform .12s, box-shadow .12s, opacity .4s; white-space: nowrap; }
+  .reg-top:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(255,122,26,.45); color: #111; }
+  body.intro-wait .topr { opacity: 0; pointer-events: none; }
+  aside nav a i svg { width: 14px; height: 14px; }
   @media (max-width: 760px) {
-    aside { position: sticky; top: 0; bottom: auto; width: auto; flex-direction: row; align-items: center; gap: 10px; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
+    aside { position: sticky; top: 0; bottom: auto; width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px 0; border-right: 0; border-bottom: 1px solid var(--line); background: rgba(29,29,33,.96); backdrop-filter: blur(8px); }
     aside .brand { padding: 0 6px 0 0; border: 0; margin: 0; font-size: 18px; }
-    aside nav { flex-direction: row; overflow-x: auto; gap: 4px; flex: 1; scrollbar-width: none; }
-    aside nav a { white-space: nowrap; padding: 7px 9px; border-left: 0; border-bottom: 2px solid transparent; border-radius: 7px 7px 0 0; font-size: 14px; }
+    aside nav { order: 3; flex: 0 0 100%; flex-direction: row; overflow-x: auto; gap: 2px; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; scroll-padding: 0 12px;
+                -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%); }
+    aside nav::-webkit-scrollbar { display: none; }
+    aside nav a { white-space: nowrap; padding: 8px 10px 9px; border-left: 0; border-bottom: 2px solid transparent; border-radius: 7px 7px 0 0; font-size: 14px; gap: 7px; }
     aside nav a.on { border-bottom-color: var(--orange); }
-    aside nav a i { display: none; }
+    aside nav a i { width: 20px; height: 20px; }
+    main [id] { scroll-margin-top: 108px; }
     aside .bottom { display: none; }
+    .topr { position: static; order: 2; margin-left: auto; gap: 6px; padding: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .lang a { padding: 5px 8px; font-size: 12px; }
+    .reg-top { flex: none; font-size: 13.5px; padding: 8px 14px; box-shadow: 0 4px 14px rgba(255,122,26,.3); }
     main { margin-left: 0; }
     .wrap { padding: 0 18px; }
     .hero { padding-top: 34px; }
+  }
+  @media (max-width: 390px) {
+    aside .brand b { display: none; }
+    .reg-top { font-size: 13px; padding: 8px 12px; }
   }
 </style>
 </head>
@@ -147,18 +180,23 @@
 <aside>
   <a class="brand" href="#inicio"><img src="img/zgwave_emblema.png" alt=""><b>ZG<span>wave</span></b></a>
   <nav id="menu">
-    <a href="#inicio"><i>ZG</i>Inicio</a>
-    <a href="#como"><i>1·6</i>Cómo se trabaja</a>
-    <a href="#interfaz"><i>▦</i>Interfaz</a>
-    <a href="#intona"><i>IN</i>INTONA</a>
-    <a href="#audio"><i>~</i>Audio y ondas</a>
-    <a href="#midi"><i>MI</i>MIDI y piano roll</a>
-    <a href="#mixer"><i>MX</i>Mixer y envíos</a>
-    <a href="#navegador"><i>NV</i>Navegador</a>
-    <a href="#paletas"><i>◐</i>Paletas</a>
-    <a href="#plugins"><i>FX</i>Plugins ZG</a>
-    <a href="#pronto"><i>★</i>Muy pronto</a>
+    <a href="#inicio"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Inicio</a>
+    <a href="#como"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h2M4 12h2M4 18h2"/><path d="M10 6h10M10 12h10M10 18h10"/></svg></i>Cómo se trabaja</a>
+    <a href="#interfaz"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></i>Interfaz</a>
+    <a href="#intona"><i><svg viewBox="0 0 24 24"><defs><mask id="zgIntonaCut"><rect width="24" height="24" fill="#fff"/><path d="M4.98 12 L5.57 12.12 L6.15 12.44 L6.74 12.84 L7.32 13.19 L7.91 13.34 L8.49 13.19 L9.08 12.72 L9.66 12 L10.25 11.16 L10.83 10.37 L11.42 9.82 L12 9.62 L12.58 9.82 L13.17 10.37 L13.75 11.16 L14.34 12 L14.92 12.72 L15.51 13.19 L16.09 13.34 L16.68 13.19 L17.26 12.84 L17.85 12.44 L18.43 12.12 L19.02 12" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M1.68 12C5.4 7.54 7.46 3.82 9.52 4.86Q12 7.54 14.48 4.86C16.54 3.82 18.6 7.54 22.32 12C18.19 21.23 5.81 21.23 1.68 12Z" fill="currentColor" mask="url(#zgIntonaCut)"/></svg></i>INTONA</a>
+    <a href="#align"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.3v4.4M6.5 2.3v8.4M9.5 3.5v6.0M14.5 2.9v7.2M17.5 1.9v9.2M20.5 4.1v4.8"/><path d="M3.5 15.6v3.7M6.5 13.9v7.1M9.5 14.9v5.1M14.5 14.4v6.1M17.5 13.6v7.8M20.5 15.5v4.1" opacity=".75"/><path d="M12 1.5v21" stroke-width="1.5" stroke-dasharray="2 1.8"/></svg></i>ALIGN</a>
+    <a href="#audio"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h2M6 8v8M10 4v16M14 7v10M18 10v4M22 12h0"/></svg></i>Audio y ondas</a>
+    <a href="#midi"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M8 4v16M13 4v16M18 4v16"/><path d="M8 4v9M13 4v9" stroke-width="4"/></svg></i>MIDI y piano roll</a>
+    <a href="#mixer"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18M12 3v18M18 3v18"/><rect x="4" y="13" width="4" height="3" rx="1" fill="currentColor"/><rect x="10" y="6" width="4" height="3" rx="1" fill="currentColor"/><rect x="16" y="10" width="4" height="3" rx="1" fill="currentColor"/></svg></i>Mixer y envíos</a>
+    <a href="#navegador"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></i>Navegador</a>
+    <a href="#paletas"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-2l-.4-1a1.6 1.6 0 0 1 1.5-2.2H17a4 4 0 0 0 4-4c0-4.4-4-8.8-9-8.8z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7" r="1" fill="currentColor"/><circle cx="14.5" cy="7" r="1" fill="currentColor"/></svg></i>Paletas</a>
+    <a href="#plugins"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg></i>Plugins ZG</a>
+    <a href="#pronto"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></i>Muy pronto</a>
   </nav>
+  <div class="topr">
+    <div class="lang" role="group" aria-label="Idioma / Language"><a class="on" href="./" hreflang="es" data-lang="es">ES</a><a href="en/" hreflang="en" data-lang="en">EN</a></div>
+    <a class="reg-top" href="https://login.zgwave.com/#registro">Regístrate gratis</a>
+  </div>
   <div class="bottom">
     <span class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Muy pronto</span>
     <small>Para Windows 10 / 11 de 64 bits</small>
@@ -212,6 +250,20 @@
         <div class="bar"><button type="button" class="play" aria-label="Reproducir"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></button><input type="range" min="0" max="33" value="0" step="1" aria-label="Avance de la conexión"><span class="hint">Arrastra el deslizador o pulsa ▶</span></div>
         <figcaption><b>Conexiones</b> · el cable sale del enchufe de la pista y se cuelga en el de INTONA; al soltarlo la voz se escanea</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<section id="align">
+  <div class="wrap">
+    <h2><span>ALIGN</span> · dobles y coros al tiempo</h2>
+    <p class="sub">Los dobles y los coros nunca caen exactos con la voz principal. ALIGN mueve cada sílaba del doble hasta que empiece y termine junto con la guía, sin cambiarle el tono ni el timbre, y corrige la fase para que no suene hueco. Queda como proceso del clip (PROC), antes de INTONA, y se puede quitar cuando quieras.</p>
+    <figure class="anim"><img src="img/anim/align_alinear.webp" loading="lazy" alt="ALIGN: al pulsar ALINEAR cada sílaba del doble se mueve hasta caer con la voz guía"><figcaption><b>ALIGN</b> · pulsas ALINEAR y cada sílaba del doble (azul) se mueve hasta caer con la guía (naranja); en gris queda el doble original y en amarillo cuánto se movió cada una</figcaption></figure>
+    <div class="grid" style="margin-top:16px">
+      <div class="card"><div class="ic">1</div><h3>Elige guía y doble</h3><p>En el arreglo marcas la voz principal como <b>GUÍA</b> y luego haces clic en el clip <b>DOBLE</b>: el que se va a alinear. Sirve igual para coros, armonías y adlibs.</p></div>
+      <div class="card"><div class="ic">2</div><h3>Pulsa ALINEAR</h3><p>ALIGN compara las dos voces sílaba por sílaba y mueve solo lo necesario. <b>Precisión</b>, <b>Máx. mover</b> y <b>Ataques</b> ajustan qué tan apretado queda; las consonantes (s, t, ch) se protegen.</p></div>
+      <div class="card"><div class="ic">3</div><h3>Fase y sonido grueso</h3><p>Si el doble suena hueco o "phaser" con la guía, <b>AUTO-FASE</b> lo corrige. Con <b>OFFSET HUMANO</b> de 3 a 8 ms el doble suena grueso y natural, sin filtro de peine.</p></div>
+    </div>
+    <figure style="margin-top:16px"><img src="img/align_arreglo.webp" loading="lazy" alt="Arreglo de ZGwave eligiendo el clip DOBLE para ALIGN"><figcaption><b>En el arreglo</b> · la guía queda marcada y una tarjeta te dice qué clip elegir; <kbd>Esc</kbd> cancela</figcaption></figure>
   </div>
 </section>
 
@@ -330,14 +382,27 @@
 
 <script>
   // marca en el menú la sección que se está viendo
+  document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('zg-lang', a.dataset.lang); } catch (e) {} }));
   const links = [...document.querySelectorAll('#menu a')];
   const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const menu = document.getElementById('menu'), side = document.querySelector('aside');
+  let last = null;
   const mark = () => {
-    const y = window.scrollY + 140;
+    const mobile = matchMedia('(max-width: 760px)').matches;
+    const y = window.scrollY + (mobile ? side.offsetHeight + 40 : 140);
     let cur = secs[0];
     for (const s of secs) if (s.offsetTop <= y) cur = s;
+    // al llegar al final de la página se marca la última sección aunque sea corta
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = secs[secs.length - 1];
+    if (cur === last) return;
+    last = cur;
     links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur.id));
+    // en celular el menú de arriba es una fila deslizable: se mueve solo para dejar visible (centrada) la sección actual
+    const on = links.find(a => a.classList.contains('on'));
+    if (on && menu.scrollWidth > menu.clientWidth)
+      menu.scrollTo({ left: on.offsetLeft - (menu.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
   };
+  addEventListener('resize', () => { last = null; mark(); });
   addEventListener('scroll', mark, { passive: true }); addEventListener('load', mark); mark();
 
   // deslizadores: conectar los cables a mano o con ▶ (los cuadros se precargan al acercarse)

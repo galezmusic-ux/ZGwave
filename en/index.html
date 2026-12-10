@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZGwave — The DAW for vocal producers</title>
+<meta name="description" content="ZGwave is the DAW that brings together the best of every world: easy, intuitive and complete. Produce vocals and beats on Windows with INTONA pitch correction right on the track, audio-to-MIDI, ZG plugins included and a patch-cable mixer.">
+<meta property="og:title" content="ZGwave — The DAW for vocal producers">
+<meta property="og:description" content="Easy, intuitive and complete. Vocals and beats in one program. Coming soon for Windows.">
+<meta property="og:image" content="https://zgwave.com/img/zgwave_og.png">
+<meta property="og:url" content="https://zgwave.com/en/">
+<link rel="icon" type="image/png" href="../img/zgwave_icono.png">
+<link rel="alternate" hreflang="es" href="https://zgwave.com/">
+<link rel="alternate" hreflang="en" href="https://zgwave.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://zgwave.com/en/">
+<script>
+  // language: if the visitor already chose Spanish, go back to the Spanish page
+  (function () {
+    try { if (localStorage.getItem('zg-lang') === 'es') location.replace('../' + location.hash); } catch (e) {}
+  })();
+</script>
+<style>
+  :root { --bg: #151517; --bg2: #1d1d21; --panel: #232328; --line: #2e2e34; --text: #f2f2f2; --dim: #a7a7ad; --orange: #FF7A1A; --orange2: #ff9a4d; --side: 232px; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; line-height: 1.55; }
+  a { color: var(--orange2); text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* ---- menú lateral ---- */
+  aside { position: fixed; top: 0; left: 0; bottom: 0; width: var(--side); background: var(--bg2); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 22px 16px 18px; z-index: 20; }
+  aside .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 21px; color: var(--text); padding: 0 8px 18px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+  aside .brand img { height: 32px; }
+  aside .brand span { color: var(--orange); }
+  aside nav { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+  aside nav a { display: flex; align-items: center; gap: 11px; color: var(--dim); font-size: 15px; padding: 9px 10px; border-radius: 9px; border-left: 3px solid transparent; }
+  aside nav a:hover { color: var(--text); background: rgba(255,255,255,.04); }
+  aside nav a.on { color: var(--text); background: rgba(255,122,26,.10); border-left-color: var(--orange); }
+  aside nav a i { width: 22px; height: 22px; border-radius: 6px; background: rgba(255,122,26,.14); color: var(--orange); font-style: normal; font-weight: 800; font-size: 10.5px; display: flex; align-items: center; justify-content: center; flex: none; letter-spacing: .3px; }
+  aside .bottom { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+  aside .bottom .btn { width: 100%; justify-content: center; font-size: 15px; padding: 12px 14px; }
+  aside .bottom small { display: block; color: var(--dim); font-size: 12px; text-align: center; margin-top: 10px; }
+
+  main { margin-left: var(--side); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 30px; }
+  @media (min-width: 1640px) { .wrap { margin-left: calc(50vw - var(--side) - 560px); margin-right: 0; } }   /* centrado respecto a toda la ventana, no al hueco junto a la barra */
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--orange); color: #111; font-weight: 700; font-size: 18px; padding: 15px 30px; border-radius: 12px; box-shadow: 0 8px 28px rgba(255,122,26,.3); transition: transform .12s, box-shadow .12s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(255,122,26,.42); }
+  .btn svg { width: 22px; height: 22px; }
+  .soon { display: inline-flex; align-items: center; gap: 10px; background: var(--orange); color: #111; font-weight: 800; font-size: 18px; padding: 14px 30px; border-radius: 12px; box-shadow: 0 8px 28px rgba(255,122,26,.3); letter-spacing: .3px; }
+  .soon svg { width: 22px; height: 22px; }
+  aside .bottom .soon { width: 100%; justify-content: center; font-size: 15px; padding: 12px 14px; }
+
+  html { cursor: url(../img/cursor.png) 1 2, auto; }
+  a, button, input[type=range], label, summary, [role=button] { cursor: url(../img/cursor_link.png) 1 3, pointer; }
+  .hero { padding: 56px 0 36px; text-align: center; background: radial-gradient(ellipse at 50% 0%, #2a2a30 0%, var(--bg) 60%); }
+  .logo { position: relative; display: block; }
+  .logo img { display: block; width: 100%; }
+  .logo img.onda { position: absolute; left: 38.891%; top: 17.138%; width: 55.755%; }
+  .hero .logo { width: min(330px, 60vw); margin: 0 auto 10px; }
+  /* intro: el logo aparece grande en el centro sobre la página desenfocada (con ondas de agua mientras suena) y vuela a su sitio */
+  #intro { position: fixed; inset: 0; z-index: 100; background: rgba(21,21,23,.55); display: grid; place-items: center; transition: background-color 1s ease, opacity .5s ease; pointer-events: none; }
+  #intro .logo { width: min(72vw, 560px); opacity: 0; transform: scale(.8); transition: opacity .35s ease, transform .35s cubic-bezier(.2,.8,.2,1); will-change: transform; filter: drop-shadow(0 24px 70px rgba(255,122,26,.35)); }
+  #intro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .35s ease; }
+  #intro.in video { opacity: 0; }
+  #intro.in .logo { opacity: 1; transform: scale(1); }
+  #introBtn { position: absolute; left: 50%; top: 60%; transform: translate(-50%,-50%); pointer-events: auto; border: 0; border-radius: 999px; padding: 16px 36px; background: var(--orange); color: #111; font: inherit; font-size: 18px; font-weight: 800; letter-spacing: .3px; box-shadow: 0 12px 44px rgba(255,122,26,.45); transition: transform .2s ease, box-shadow .2s ease, opacity .3s ease; }
+  #introBtn:hover { transform: translate(-50%,-50%) scale(1.05); box-shadow: 0 16px 56px rgba(255,122,26,.6); }
+  #intro.go #introBtn { opacity: 0; pointer-events: none; }
+  #intro.fly { background-color: rgba(21,21,23,0); }
+  #intro.fly .logo { transition: transform 1.1s cubic-bezier(.65,0,.25,1), filter 1.1s ease; filter: drop-shadow(0 0 0 rgba(0,0,0,0)); }
+  #intro.out { opacity: 0; }
+  body.intro-wait .hero .logo { visibility: hidden; }
+  body.intro-wait aside, body.intro-wait main { filter: blur(14px) url(#agua); }
+  body.intro-fly aside, body.intro-fly main { filter: blur(0) url(#agua); transition: filter 1.1s ease; }
+  @media (prefers-reduced-motion: reduce) { #intro { display: none; } body.intro-wait .hero .logo { visibility: visible; } body.intro-wait aside, body.intro-wait main { filter: none; } }
+  .hero h1 { font-size: clamp(28px, 3.6vw, 42px); margin: 8px 0 8px; letter-spacing: -.5px; }
+  .hero h1 span { color: var(--orange); }
+  .hero p.lead { color: var(--dim); font-size: clamp(16px, 1.8vw, 19px); max-width: 700px; margin: 0 auto 26px; }
+  .req { color: var(--dim); font-size: 14px; margin-top: 14px; }
+  .shot { margin: 36px auto 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.55); background: var(--bg2); }
+
+  section { padding: 58px 0; border-top: 1px solid var(--line); }
+  section h2 { font-size: clamp(23px, 2.6vw, 30px); margin: 0 0 8px; }
+  section h2 span { color: var(--orange); }
+  section p.sub { color: var(--dim); margin: 0 0 26px; max-width: 760px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .card .ic { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,122,26,.14); color: var(--orange); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--dim); font-size: 14.5px; }
+  .card p b { color: var(--text); font-weight: 600; }
+  .card kbd { background: #2c2c33; border: 1px solid #3c3c45; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font-family: inherit; font-size: 13px; color: var(--text); }
+
+  figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  figure img { width: 100%; }
+  figcaption { padding: 12px 16px; color: var(--dim); font-size: 14px; border-top: 1px solid var(--line); }
+  figcaption b { color: var(--text); }
+  .two { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; align-items: start; }
+  .two figure img { aspect-ratio: auto; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stack { display: grid; gap: 16px; }
+  figure.anim img { display: block; }
+  figure.scrub img { display: block; }
+  .scrub .bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--bg2); border-top: 1px solid var(--line); }
+  .scrub .play { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--orange); color: #111; display: grid; place-items: center; flex: none; }
+  .scrub .play svg { width: 18px; height: 18px; }
+  .scrub .play.on { background: var(--text); }
+  .scrub input[type=range] { flex: 1; accent-color: var(--orange); }
+  .scrub .hint { color: var(--dim); font-size: 13px; white-space: nowrap; }
+  .pal { display: grid; grid-template-columns: 64px 1fr; gap: 16px; align-items: start; }
+  .pal .sw { display: grid; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 8px; position: sticky; top: 90px; }
+  .pal .sw button { border: 1px solid var(--line); background: var(--bg2); color: var(--dim); border-radius: 10px; padding: 10px 0; font: inherit; font-size: 12px; font-weight: 700; }
+  .pal .sw button.on { background: var(--orange); color: #111; border-color: var(--orange); }
+  .pal .sw button i { display: block; width: 26px; height: 26px; margin: 0 auto 6px; border-radius: 50%; border: 2px solid rgba(255,255,255,.25); }
+  .pal .frames { position: relative; aspect-ratio: 1900 / 800; }
+  .pal .frames img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease; }
+  .pal .frames img.on { opacity: 1; }
+  @media (max-width: 760px) { .pal { grid-template-columns: 1fr; } .pal .sw { grid-template-columns: repeat(3, 1fr); position: static; } .scrub .hint { display: none; } }
+  .tall img { max-height: 520px; width: auto; margin: 0 auto; }
+
+  .plugins { background: var(--bg2); }
+  .plug { display: flex; gap: 14px; align-items: flex-start; }
+  .plug img { width: 44px; flex: none; }
+
+  .download { text-align: center; }
+  .download .box { background: linear-gradient(180deg, #26262c, var(--panel)); border: 1px solid var(--line); border-radius: 18px; padding: 42px 24px; }
+  .download small { display: block; color: var(--dim); margin-top: 16px; font-size: 14px; }
+  .steps { text-align: left; max-width: 620px; margin: 24px auto 0; color: var(--dim); font-size: 15px; padding-left: 22px; }
+  .steps li { margin: 6px 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--dim); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; }
+
+  @media (max-width: 980px) { .two, .pair { grid-template-columns: 1fr; } }
+  /* ---- botón «Regístrate gratis» arriba a la derecha (lleva al registro de login.zgwave.com) ---- */
+  .topr { position: fixed; top: 14px; right: 20px; z-index: 30; display: flex; align-items: center; gap: 10px; transition: opacity .4s; padding: 5px; border-radius: 999px; background: rgba(21,21,23,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .lang { display: flex; background: rgba(35,35,40,.92); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .lang a { color: var(--dim); font-weight: 800; font-size: 12.5px; letter-spacing: .5px; padding: 6px 10px; border-radius: 999px; }
+  .lang a.on { background: rgba(255,122,26,.16); color: var(--orange); }
+  .lang a:hover { color: var(--text); }
+  .reg-top { background: var(--orange); color: #111; font-weight: 800; font-size: 15px; letter-spacing: .2px; padding: 10px 20px; border-radius: 999px; box-shadow: 0 6px 22px rgba(255,122,26,.35); transition: transform .12s, box-shadow .12s, opacity .4s; white-space: nowrap; }
+  .reg-top:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(255,122,26,.45); color: #111; }
+  body.intro-wait .topr { opacity: 0; pointer-events: none; }
+  aside nav a i svg { width: 14px; height: 14px; }
+  @media (max-width: 760px) {
+    aside { position: sticky; top: 0; bottom: auto; width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px 0; border-right: 0; border-bottom: 1px solid var(--line); background: rgba(29,29,33,.96); backdrop-filter: blur(8px); }
+    aside .brand { padding: 0 6px 0 0; border: 0; margin: 0; font-size: 18px; }
+    aside nav { order: 3; flex: 0 0 100%; flex-direction: row; overflow-x: auto; gap: 2px; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; scroll-padding: 0 12px;
+                -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%); }
+    aside nav::-webkit-scrollbar { display: none; }
+    aside nav a { white-space: nowrap; padding: 8px 10px 9px; border-left: 0; border-bottom: 2px solid transparent; border-radius: 7px 7px 0 0; font-size: 14px; gap: 7px; }
+    aside nav a.on { border-bottom-color: var(--orange); }
+    aside nav a i { width: 20px; height: 20px; }
+    main [id] { scroll-margin-top: 108px; }
+    aside .bottom { display: none; }
+    .topr { position: static; order: 2; margin-left: auto; gap: 6px; padding: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .lang a { padding: 5px 8px; font-size: 12px; }
+    .reg-top { flex: none; font-size: 13.5px; padding: 8px 14px; box-shadow: 0 4px 14px rgba(255,122,26,.3); }
+    main { margin-left: 0; }
+    .wrap { padding: 0 18px; }
+    .hero { padding-top: 34px; }
+  }
+  @media (max-width: 390px) {
+    aside .brand b { display: none; }
+    .reg-top { font-size: 13px; padding: 8px 12px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="agua" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence id="aguaT" type="fractalNoise" baseFrequency="0.011 0.017" numOctaves="2" seed="3" result="n"/><feDisplacementMap id="aguaD" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div id="intro" aria-hidden="true"><video id="introVid" muted playsinline preload="auto"></video><button id="introBtn" type="button">Discover ZGwave</button><span class="logo"><img src="../img/zgwave_logo.png" alt=""><img class="onda" src="../img/zgwave_onda.webp" alt=""></span></div>
+<audio id="introSound" preload="auto"><source src="../snd/intro.ogg" type="audio/ogg"><source src="../snd/intro.mp3" type="audio/mpeg"></audio>
+
+<aside>
+  <a class="brand" href="#inicio"><img src="../img/zgwave_emblema.png" alt=""><b>ZG<span>wave</span></b></a>
+  <nav id="menu">
+    <a href="#inicio"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Home</a>
+    <a href="#como"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h2M4 12h2M4 18h2"/><path d="M10 6h10M10 12h10M10 18h10"/></svg></i>How it works</a>
+    <a href="#interfaz"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></i>Interface</a>
+    <a href="#intona"><i><svg viewBox="0 0 24 24"><defs><mask id="zgIntonaCut"><rect width="24" height="24" fill="#fff"/><path d="M4.98 12 L5.57 12.12 L6.15 12.44 L6.74 12.84 L7.32 13.19 L7.91 13.34 L8.49 13.19 L9.08 12.72 L9.66 12 L10.25 11.16 L10.83 10.37 L11.42 9.82 L12 9.62 L12.58 9.82 L13.17 10.37 L13.75 11.16 L14.34 12 L14.92 12.72 L15.51 13.19 L16.09 13.34 L16.68 13.19 L17.26 12.84 L17.85 12.44 L18.43 12.12 L19.02 12" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M1.68 12C5.4 7.54 7.46 3.82 9.52 4.86Q12 7.54 14.48 4.86C16.54 3.82 18.6 7.54 22.32 12C18.19 21.23 5.81 21.23 1.68 12Z" fill="currentColor" mask="url(#zgIntonaCut)"/></svg></i>INTONA</a>
+    <a href="#align"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.3v4.4M6.5 2.3v8.4M9.5 3.5v6.0M14.5 2.9v7.2M17.5 1.9v9.2M20.5 4.1v4.8"/><path d="M3.5 15.6v3.7M6.5 13.9v7.1M9.5 14.9v5.1M14.5 14.4v6.1M17.5 13.6v7.8M20.5 15.5v4.1" opacity=".75"/><path d="M12 1.5v21" stroke-width="1.5" stroke-dasharray="2 1.8"/></svg></i>ALIGN</a>
+    <a href="#audio"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h2M6 8v8M10 4v16M14 7v10M18 10v4M22 12h0"/></svg></i>Audio &amp; waveforms</a>
+    <a href="#midi"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M8 4v16M13 4v16M18 4v16"/><path d="M8 4v9M13 4v9" stroke-width="4"/></svg></i>MIDI &amp; piano roll</a>
+    <a href="#mixer"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18M12 3v18M18 3v18"/><rect x="4" y="13" width="4" height="3" rx="1" fill="currentColor"/><rect x="10" y="6" width="4" height="3" rx="1" fill="currentColor"/><rect x="16" y="10" width="4" height="3" rx="1" fill="currentColor"/></svg></i>Mixer &amp; sends</a>
+    <a href="#navegador"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></i>Browser</a>
+    <a href="#paletas"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-2l-.4-1a1.6 1.6 0 0 1 1.5-2.2H17a4 4 0 0 0 4-4c0-4.4-4-8.8-9-8.8z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7" r="1" fill="currentColor"/><circle cx="14.5" cy="7" r="1" fill="currentColor"/></svg></i>Color themes</a>
+    <a href="#plugins"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg></i>ZG Plugins</a>
+    <a href="#pronto"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></i>Coming soon</a>
+  </nav>
+  <div class="topr">
+    <div class="lang" role="group" aria-label="Language / Idioma"><a href="../?lang=es" hreflang="es" data-lang="es">ES</a><a class="on" href="./" hreflang="en" data-lang="en">EN</a></div>
+    <a class="reg-top" href="https://login.zgwave.com/#registro">Sign up free</a>
+  </div>
+  <div class="bottom">
+    <span class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span>
+    <small>For Windows 10 / 11, 64-bit</small>
+  </div>
+</aside>
+
+<main>
+
+<section class="hero" id="inicio" style="border-top:0">
+  <div class="wrap">
+    <span class="logo"><img src="../img/zgwave_logo.png" alt="ZGwave — Digital Audio Workstation"><img class="onda" src="../img/zgwave_onda.webp" alt=""></span>
+    <h1>The DAW with the best of every world: <span>easy, intuitive and complete</span></h1>
+    <p class="lead">Produce vocals and beats in a single program. INTONA pitch correction built into every track, audio that turns into MIDI with a simple drag, ZG plugins included, and a patch-cable mixer you understand at a glance. Built for Windows.</p>
+    <span class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span>
+    <div class="req">Windows 10 / 11, 64-bit · in final testing</div>
+    <div class="shot"><img src="../img/arreglo.png" alt="The ZGwave window: browser, vocal tracks with their waveforms, beat, synth, VOCES group, FX channels and the INTONA column with its cables"></div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <h2>How it <span>works</span></h2>
+    <p class="sub">Six steps, no manual needed. Everything else is under Help › Keyboard Shortcuts inside the program.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">1</div><h3>Import audio</h3><p>Drag a <b>WAV, MP3, FLAC, AIFF or OGG</b> file from the Browser or from Windows onto a track. Double-click any audio file in the Browser to drop it on the selected track. If the file is stereo and the track is mono, ZGwave asks you what to do.</p></div>
+      <div class="card"><div class="ic">2</div><h3>Record</h3><p>Pick your audio interface under File › Audio Settings, arm the track with the red button and press <kbd>R</kbd>. <kbd>Space</kbd> is Play / Stop and <kbd>L</kbd> toggles the loop.</p></div>
+      <div class="card"><div class="ic">3</div><h3>Tune with INTONA</h3><p>Switch on the track's little INTONA bulb and it scans itself. Drag notes, fix them with one click, build harmonies from the same vocal and send them to the arrangement.</p></div>
+      <div class="card"><div class="ic">4</div><h3>MIDI and beats</h3><p>MIDI tracks come with ZG Synth included. Double-click to create a sequence, write in the piano roll with a single click, and press <kbd>Alt+K</kbd> to turn your computer keyboard into a piano. <b>Drag audio onto a MIDI track</b> and its notes are written out in that audio's pitch.</p></div>
+      <div class="card"><div class="ic">5</div><h3>Mix</h3><p>In the Mixer, drag a cable from OUT to a group or from ENV (send) to an FX channel. Insert effects with one click, and freeze heavy tracks from the Freeze menu to free up CPU.</p></div>
+      <div class="card"><div class="ic">6</div><h3>Export</h3><p>File › Export: the full mix, individual tracks or stems with or without processing, plus the MIDI. WAV, AIFF, FLAC or OGG at the sample rate and bit depth you choose, with normalization.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="interfaz">
+  <div class="wrap">
+    <h2>An interface that <span>moves with you</span></h2>
+    <p class="sub">Panels open and fold away with a smooth animation: the little eye hides the INTONA column without disconnecting anything, the <kbd>I</kbd> key opens the CHANNEL panel for the selected track and <kbd>B</kbd> opens the Browser. Everything stays within reach and nothing covers the arrangement.</p>
+    <figure class="anim"><img src="../img/anim/interfaz.webp" loading="lazy" alt="ZGwave: the INTONA column folds away and comes back, and the CHANNEL panel slides out next to the tracks"><figcaption><b>Panels</b> · the INTONA column (eye) and CHANNEL panel (I) opening and closing</figcaption></figure>
+  </div>
+</section>
+
+<section id="intona">
+  <div class="wrap">
+    <h2><span>INTONA</span> · pitch correction on the track</h2>
+    <p class="sub">It isn't a separate plugin: every audio track has its own little bulb. Switch it on and the vocal is scanned, with its notes ready to correct, move, stretch or harmonize. Connected tracks hang from the INTONA column by a cable.</p>
+    <div class="two">
+      <figure class="anim"><img src="../img/anim/intona_notas.webp" loading="lazy" alt="INTONA editor: the detected notes shift in pitch over the vocal's pitch curve"><figcaption><b>INTONA editor</b> · drag notes to any pitch you want and the vocal's curve follows; scale, vibrato, drift, formants, volume and timing</figcaption></figure>
+      <figure class="scrub" data-anim="../img/anim/intona_cables/s" data-frames="34">
+        <img src="../img/anim/intona_cables/s00.webp" alt="INTONA column: each track's cable is dragged to the INTONA jack">
+        <div class="bar"><button type="button" class="play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></button><input type="range" min="0" max="33" value="0" step="1" aria-label="Connection progress"><span class="hint">Drag the slider or press ▶</span></div>
+        <figcaption><b>Connections</b> · the cable runs from the track's jack and plugs into INTONA's; let go and the vocal is scanned</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="align">
+  <div class="wrap">
+    <h2><span>ALIGN</span> · doubles and backing vocals in time</h2>
+    <p class="sub">Doubles and backing vocals never land exactly with the lead vocal. ALIGN moves every syllable of the double so it starts and ends together with the guide, without changing its pitch or tone, and fixes the phase so it doesn't sound hollow. It stays on the clip as a process (PROC), before INTONA, and you can remove it whenever you want.</p>
+    <figure class="anim"><img src="../img/anim/align_alinear.webp" loading="lazy" alt="ALIGN: pressing ALIGN moves each syllable of the double until it lands with the guide vocal"><figcaption><b>ALIGN</b> · press ALIGN and every syllable of the double (blue) moves until it lands with the guide (orange); the original double stays in gray and the yellow pins show how much each one moved</figcaption></figure>
+    <div class="grid" style="margin-top:16px">
+      <div class="card"><div class="ic">1</div><h3>Pick the guide and the double</h3><p>In the arrangement you mark the lead vocal as the <b>GUIDE</b>, then click the <b>DOUBLE</b> clip: the one to be aligned. It works the same for backing vocals, harmonies and ad-libs.</p></div>
+      <div class="card"><div class="ic">2</div><h3>Press ALIGN</h3><p>ALIGN compares both vocals syllable by syllable and moves only what it needs to. <b>Precision</b>, <b>Max move</b> and <b>Attacks</b> set how tight it gets; consonants (s, t, ch) are protected.</p></div>
+      <div class="card"><div class="ic">3</div><h3>Phase and a thick sound</h3><p>If the double sounds hollow or "phasey" against the guide, <b>AUTO-PHASE</b> fixes it. A <b>HUMAN OFFSET</b> of 3 to 8 ms makes the double sound thick and natural, with no comb filtering.</p></div>
+    </div>
+    <figure style="margin-top:16px"><img src="../img/align_arreglo.webp" loading="lazy" alt="ZGwave arrangement picking the DOUBLE clip for ALIGN"><figcaption><b>In the arrangement</b> · the guide stays marked and a card tells you which clip to pick; <kbd>Esc</kbd> cancels</figcaption></figure>
+  </div>
+</section>
+
+<section id="audio">
+  <div class="wrap">
+    <h2>Audio &amp; <span>waveforms</span></h2>
+    <p class="sub">Lead vocal, doubles, backing vocals, ad-libs and the beat: every track with its own color, its waveform and its M · S · ● buttons right at hand. Mono for vocals, stereo for the beat. Scroll wheel to zoom, hold right-click to drag the view.</p>
+    <figure><img src="../img/onda.png" alt="Audio tracks with their waveforms: lead vocal, doubles, backing vocals, ad-libs and stereo beat"><figcaption><b>Arrangement</b> · audio tracks with PROC (clip processing) and FX (clip effects) on every clip</figcaption></figure>
+  </div>
+</section>
+
+<section id="midi">
+  <div class="wrap">
+    <h2>MIDI, <span>piano roll</span> and beats</h2>
+    <p class="sub">MIDI tracks with built-in instruments to build the whole beat. The piano roll writes with a single click, quantizes to the grid and highlights the notes in the project's scale. With Alt+K, your computer keyboard plays the synth.</p>
+    <div class="grid" style="margin-bottom:16px">
+      <div class="card"><div class="ic">A→M</div><h3>Create MIDI from the pitch of any audio</h3><p>Drag audio (a vocal, a hummed melody, a sample) onto a MIDI track: ZGwave detects its notes and writes the sequence in that pitch, ready to play through any synth.</p></div>
+      <div class="card"><div class="ic">ZG</div><h3>ZG Synth included</h3><p>Our own synthesizer on every new MIDI track, plus any VST3 instruments you have installed.</p></div>
+      <div class="card"><div class="ic">♩</div><h3>Grid and scale</h3><p>Quantize with <kbd>Q</kbd>, change the grid, and the project's scale highlights the notes that fit.</p></div>
+    </div>
+    <figure class="anim"><img src="../img/anim/pianoroll_notas.webp" loading="lazy" alt="ZGwave piano roll: the notes of an arpeggio appear one by one"><figcaption><b>Piano roll</b> · write notes with a click on the grid; pencil, eraser, scale, quantize and computer keyboard (A S D F G H J K white keys · W E T Y U O P black keys)</figcaption></figure>
+  </div>
+</section>
+
+<section id="mixer">
+  <div class="wrap">
+    <h2>Mixer, <span>sends</span> and FX channels</h2>
+    <p class="sub">One channel per track. Outputs (OUT) and sends (ENV) are real cables: drag them from one jack to another and they stay hanging there. Groups and FX channels are narrower and colored differently, so you can spot them at a glance.</p>
+    <div class="stack">
+      <figure class="scrub" data-anim="../img/anim/mixer_cables/s" data-frames="43">
+        <img src="../img/anim/mixer_cables/s00.webp" alt="ZGwave mixer: output and send cables are dragged from one channel to another">
+        <div class="bar"><button type="button" class="play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></button><input type="range" min="0" max="42" value="0" step="1" aria-label="Connection progress"><span class="hint">Drag the slider or press ▶</span></div>
+        <figcaption><b>Mixer</b> · vocal OUTs → IN of the VOCES group, ENV → Reverb and Delay; drag the cable and it stays hanging</figcaption></figure>
+      <div class="pair">
+        <figure><img src="../img/envios.png" alt="Close-up of the mixer's output and send cables"><figcaption><b>Sends</b> · each channel's SENDS button opens level, pre/post and mute; the green cable runs from ENV to the FX channel's IN</figcaption></figure>
+        <figure><img src="../img/pistas_fx_mixer.png" alt="Group and FX channels next to the Master"><figcaption><b>Group and FX channels</b> · VOCES receives the vocals, Reverb and Delay receive the sends, and everything goes out to the Master</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="navegador">
+  <div class="wrap">
+    <h2>The <span>Browser</span></h2>
+    <p class="sub">On the left, always within reach: your plugins (the included ZG plugins and your installed VST3s, grouped by manufacturer) and your audio files with automatic preview. Drag them straight onto a track or clip.</p>
+    <div class="two">
+      <figure class="tall"><img src="../img/navegador.png" alt="Browser panel with plugins and audio files"><figcaption><b>Browser</b> · plugin search, audio search in the folder, preview and AUTO button</figcaption></figure>
+      <div class="grid" style="grid-template-columns: 1fr">
+        <div class="card"><div class="ic">FX</div><h3>Plugins</h3><p>Instruments and effects by manufacturer. Drop a plugin on a clip and it goes on the clip; drop it on the track or its header and it goes into the track's insert.</p></div>
+        <div class="card"><div class="ic">▶</div><h3>Audio files</h3><p>Browse your folders, search by name and listen before importing. Double-click = straight to the selected track.</p></div>
+        <div class="card"><div class="ic">⇆</div><h3>Folds away</h3><p>The arrow hides it to free up space; the CHANNEL panel (inspector) does the same with the <kbd>I</kbd> key.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="paletas">
+  <div class="wrap">
+    <h2>Three <span>color themes</span></h2>
+    <p class="sub">A three-position switch in the top bar: up for Sol (light), center for Stock (orange on graphite, the original) and down for Luna (blue). It's saved with your settings.</p>
+    <div class="pal" id="pal">
+      <div class="sw" role="tablist" aria-label="Color theme">
+        <button type="button" data-th="dia"><i style="background:#c3c2be"></i>Sol</button>
+        <button type="button" class="on" data-th="noche"><i style="background:#1e1e22;border-color:var(--orange)"></i>Stock</button>
+        <button type="button" data-th="azul"><i style="background:#17263a"></i>Luna</button>
+      </div>
+      <figure>
+        <div class="frames">
+          <img src="../img/paleta_dia.webp" loading="lazy" alt="ZGwave with the Sol theme">
+          <img src="../img/paleta_noche.webp" class="on" alt="ZGwave with the Stock theme">
+          <img src="../img/paleta_azul.webp" loading="lazy" alt="ZGwave with the Luna theme">
+        </div>
+        <figcaption><b>Click Sol · Stock · Luna</b> · the same session switches themes instantly, just like the switch in the top bar</figcaption>
+      </figure>
+    </div>
+    <figure style="margin-top:16px"><img src="../img/paletas_triple.png" loading="lazy" alt="The same ZGwave window in the Sol, Stock and Luna themes"><figcaption><b>Sol · Stock · Luna</b> · all three side by side</figcaption></figure>
+  </div>
+</section>
+
+<section id="plugins" class="plugins">
+  <div class="wrap">
+    <h2><span>ZG</span> Plugins included</h2>
+    <p class="sub">Made by Galez for reggaeton and urban vocals. They come with ZGwave and open in their own window. ZGwave also loads your VST3 plugins from other manufacturers.</p>
+    <div class="grid">
+      <div class="card plug"><img src="../img/zgwave_emblema.png" alt=""><div><h3>ZG Tune</h3><p>Automatic pitch correction that follows the project's scale: Flex-Tune, Humanize, throat, vibrato and transposition.</p></div></div>
+      <div class="card plug"><img src="../img/zgwave_emblema.png" alt=""><div><h3>ZG Space</h3><p>Reverb with a visual room: drag the microphone to bring the vocal closer or push it back, and trim the reverb's frequency range.</p></div></div>
+      <div class="card plug"><img src="../img/zgwave_emblema.png" alt=""><div><h3>ZG Haas</h3><p>Stereo width using the Haas effect to open up backing vocals and doubles without losing the center.</p></div></div>
+      <div class="card plug"><img src="../img/zgwave_emblema.png" alt=""><div><h3>ZG Align</h3><p>Aligns doubles and backing vocals with the lead vocal so they sound tight.</p></div></div>
+    </div>
+    <div class="pair" style="margin-top:16px">
+      <figure><img src="../img/zg_space.png" alt="ZG Space, reverb with a visual room"><figcaption><b>ZG Space</b> · reverb with a visual room and frequency range</figcaption></figure>
+      <figure><img src="../img/zg_tune.png" alt="ZG Tune, automatic pitch correction"><figcaption><b>ZG Tune</b> · automatic pitch correction that follows the scale</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pronto" class="download">
+  <div class="wrap">
+    <div class="box">
+      <h2>ZGwave is <span>coming soon</span></h2>
+      <p class="sub" style="margin: 0 auto 26px">For Windows 10 and 11, 64-bit. Now in final testing.</p>
+      <span class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span>
+      <small>Want us to let you know when it's out? Email <a href="mailto:contacto@zgwave.com">contacto@zgwave.com</a></small>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Galez · ZGwave and the ZG plugins are created by Galez.</div>
+    <div>Contact: <a href="mailto:contacto@zgwave.com">contacto@zgwave.com</a></div>
+  </div>
+</footer>
+
+</main>
+
+<script>
+  // highlight the section currently in view in the menu
+  document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('zg-lang', a.dataset.lang); } catch (e) {} }));
+  const links = [...document.querySelectorAll('#menu a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const menu = document.getElementById('menu'), side = document.querySelector('aside');
+  let last = null;
+  const mark = () => {
+    const mobile = matchMedia('(max-width: 760px)').matches;
+    const y = window.scrollY + (mobile ? side.offsetHeight + 40 : 140);
+    let cur = secs[0];
+    for (const s of secs) if (s.offsetTop <= y) cur = s;
+    // at the bottom of the page, highlight the last section even if it's short
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = secs[secs.length - 1];
+    if (cur === last) return;
+    last = cur;
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur.id));
+    // on phones the top menu is a scrollable row: it scrolls itself to keep the current section visible (centered)
+    const on = links.find(a => a.classList.contains('on'));
+    if (on && menu.scrollWidth > menu.clientWidth)
+      menu.scrollTo({ left: on.offsetLeft - (menu.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
+  };
+  addEventListener('resize', () => { last = null; mark(); });
+  addEventListener('scroll', mark, { passive: true }); addEventListener('load', mark); mark();
+
+  // sliders: connect the cables by hand or with ▶ (frames are preloaded as you approach)
+  document.querySelectorAll('figure.scrub').forEach(f => {
+    const n = +f.dataset.frames, base = f.dataset.anim, img = f.querySelector('img'), rng = f.querySelector('input'), play = f.querySelector('.play');
+    const src = i => base + String(i).padStart(2, '0') + '.webp';
+    let loaded = false, timer = 0;
+    const preload = () => { if (loaded) return; loaded = true; for (let i = 1; i < n; i++) { const im = new Image(); im.src = src(i); } };
+    const show = i => { rng.value = i; img.src = src(i); };
+    const stop = () => { clearInterval(timer); timer = 0; play.classList.remove('on'); };
+    rng.addEventListener('input', () => { stop(); img.src = src(+rng.value); });
+    play.addEventListener('click', () => {
+      if (timer) return stop();
+      preload(); play.classList.add('on');
+      let i = +rng.value >= n - 1 ? 0 : +rng.value;
+      timer = setInterval(() => { show(i); if (++i >= n) stop(); }, 150);
+    });
+    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { preload(); o.disconnect(); } }, { rootMargin: '300px' }).observe(f);
+  });
+
+  // color themes: three-position switch (cycles on its own until the visitor picks one)
+  const pal = document.getElementById('pal');
+  if (pal) {
+    const btns = [...pal.querySelectorAll('.sw button')], imgs = [...pal.querySelectorAll('.frames img')];
+    const order = ['dia', 'noche', 'azul'];
+    const set = th => { btns.forEach(b => b.classList.toggle('on', b.dataset.th === th)); imgs.forEach((im, i) => im.classList.toggle('on', order[i] === th)); };
+    let auto = setInterval(() => set(order[(order.indexOf(btns.find(b => b.classList.contains('on')).dataset.th) + 1) % 3]), 3500);
+    btns.forEach(b => b.addEventListener('click', () => { clearInterval(auto); set(b.dataset.th); }));
+  }
+  // intro: large logo in the center, the page behind it blurred and rippling like water to the ZGwave sound (the
+  // installer's, 3.3 s); as the sound ends the logo flies to its spot in the hero. If the browser won't play sound
+  // without a tap, the intro still runs silently (and the first click or key press plays it if there's still time).
+  (() => {
+    const intro = document.getElementById('intro'), snd = document.getElementById('introSound'), target = document.querySelector('.hero .logo');
+    const disp = document.getElementById('aguaD'), turb = document.getElementById('aguaT');
+    if (!intro || !target || matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash) { intro && intro.remove(); return; }
+    document.body.classList.add('intro-wait'); scrollTo(0, 0);
+    const big = intro.querySelector('.logo');
+    { const r = target.getBoundingClientRect(), d = 2 * (r.left + r.width / 2) - innerWidth; if (d > 0) intro.style.paddingLeft = d + 'px'; else intro.style.paddingRight = -d + 'px'; }
+    const T_FLY = 2150, T_HIT = 0.98;                       // ms until the flight starts (ends with the sound, 3.3 s) · s of the sound's hit
+    let done = false, started = false, t0 = 0, level = 0, analyser = null, buf = null;
+    // ripples: amplitude follows the sound (if the browser allows analyzing it) or a similar envelope
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; const ac = new AC();
+      if (ac.state !== 'running') { ac.close(); throw 0; }   // no sound permission: the <audio> plays on its own and the ripples follow the envelope
+      const src = ac.createMediaElementSource(snd); analyser = ac.createAnalyser(); analyser.fftSize = 512; buf = new Uint8Array(analyser.frequencyBinCount);
+      src.connect(analyser); analyser.connect(ac.destination);
+    } catch (e) { analyser = null; }
+    const tick = () => {
+      if (!document.body.classList.contains('intro-wait')) { disp.setAttribute('scale', '0'); return; }
+      if (!started) { disp.setAttribute('scale', '0'); requestAnimationFrame(tick); return; }   // no sound yet: the page waits, still and blurred
+      const t = (!snd.paused && snd.currentTime > 0) ? snd.currentTime : (performance.now() - t0) / 1000;   // sound time
+      const hit = t >= T_HIT;                                                                            // the hit has sounded
+      if (analyser && !snd.paused) { analyser.getByteTimeDomainData(buf); let s = 0; for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; s += v * v; } level = Math.sqrt(s / buf.length) * 3; }
+      else level = Math.exp(-Math.max(0, t - T_HIT) * 1.1);
+      const fade = done ? Math.max(0, 1 - (performance.now() - flyAt) / 900) : 1;
+      const burst = hit ? Math.min(1, (t - T_HIT) / 0.12) : 0;                                           // sharp start on the hit
+      disp.setAttribute('scale', String(hit ? (6 + 40 * Math.min(level, 1)) * burst * fade : 0));
+      turb.setAttribute('baseFrequency', (0.010 + 0.003 * Math.sin(t * 1.7)).toFixed(4) + ' ' + (0.016 + 0.004 * Math.cos(t * 1.3)).toFixed(4));
+      turb.setAttribute('seed', String(3 + Math.floor(t * 2.5)));
+      requestAnimationFrame(tick);
+    };
+    let flyAt = 0;
+    const fly = () => {
+      if (done) return; done = true; flyAt = performance.now();
+      scrollTo(0, 0);
+      const a = big.getBoundingClientRect(), b = target.getBoundingClientRect();
+      const s = b.width / a.width, dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+      intro.classList.add('fly'); document.body.classList.add('intro-fly');
+      requestAnimationFrame(() => { big.style.transform = `translate(${dx}px, ${dy}px) scale(${s})`; });
+      setTimeout(() => { document.body.classList.remove('intro-wait', 'intro-fly'); intro.classList.add('out'); setTimeout(() => intro.remove(), 500); }, 1100);
+    };
+    const start = () => { if (started) return; started = true; t0 = performance.now(); setTimeout(fly, T_FLY); };   // the flight ends with the sound
+    const tryPlay = () => snd.play().then(start).catch(() => {});
+    // everything waits for the button: the click starts the zoom into the monitor (1 s muted video) and the sound together,
+    // so the sound's hit lands right when the screen fills the frame, and that's when the logo appears with the ripples
+    const vid = document.getElementById('introVid'), btn = document.getElementById('introBtn'); let vidDone = false;
+    const afterVideo = () => { if (vidDone) return; vidDone = true; intro.classList.add('in'); setTimeout(() => vid.remove(), 400); };
+    vid.src = (innerWidth / innerHeight < 0.8) ? '../vid/estudio_v.mp4' : '../vid/estudio_h.mp4'; vid.poster = vid.src.replace('.mp4', '.jpg'); vid.load();
+    vid.addEventListener('ended', afterVideo); vid.addEventListener('error', afterVideo);
+    const go = () => {
+      if (started) return; intro.classList.add('go'); btn.disabled = true;
+      vid.play().catch(afterVideo); setTimeout(afterVideo, T_HIT * 1000 + 150);     // the logo comes in on the hit even if the video stalls
+      snd.play().then(start).catch(start);                                           // after a click the browser allows sound; if not, it continues silently
+      tick();
+    };
+    btn.addEventListener('click', go);
+    snd.addEventListener('ended', () => { if (!done) fly(); });                     // in case the sound had already started some other way
+  })();
+</script>
+
+</body>
+</html>
